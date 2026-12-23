@@ -15,10 +15,16 @@ company's Google Business profile: https://maps.app.goo.gl/tphnk6mQuh4NbWh3A
 - `reviews.html` — Google rating and review
 - `contact.html` — contact, hours, directions, quote checklist
 
-## Build
+## Deploy on GitHub Pages
 
-`npm run build` (or `bash build.sh`) copies the site into `dist/` and downloads
-the job photos into `dist/assets/`. Deployed on Vercel as a static project.
+This repository is published as a static site on GitHub Pages.
 
-Photos are sourced via image search and downloaded at deploy time; replace the
-URLs in `build.sh` with the company's own project photos when available.
+To enable it (one time): open **Settings → Pages**, under "Build and deployment"
+set **Source** to *Deploy from a branch*, branch **main**, folder **/(root)**,
+then Save. The site appears at:
+
+https://mshahrooz.github.io/testscript/
+
+Photos are referenced directly from the image CDN at deploy time, so no binary
+assets live in the repository. Replace the CDN URLs with the company's own
+project photos when they are available.
