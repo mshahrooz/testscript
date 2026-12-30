@@ -46,6 +46,7 @@
   </div>
 </div>
 
+<section class="gallery-access"><h2>Unlock the project gallery</h2><form id="gallery-signup"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><input type="hidden" name="_subject" value="Choice Concrete gallery access"><button class="btn amber">View gallery</button><p id="gallery-status" role="status">Your details go to Choice Concrete.</p></form></section><div id="gallery-gate"><div class="unlock-note">Enter your details above to view the project photos.</div>
 <section>
   <div class="wrap pad">
     <div class="gal">
@@ -63,7 +64,7 @@
       <figure class="rv" data-full="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/37a1a92f4fb7.jpg" data-cap="Broom-finished slab"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/37a1a92f4fb7.jpg" alt="Broom-finished slab with control joints"><figcaption>Broom-finished slab</figcaption></figure>
     </div>
   </div>
-</section>
+</section></div>
 
 <div class="cta">
   <div class="wrap">
@@ -111,4 +112,4 @@
 
 <dialog aria-label="Photo viewer"><div class="box"><img alt=""><div class="bar"><span></span><button>Close</button></div></div></dialog>
 
-</body></html>
+<script>(()=>{let f=document.querySelector('#gallery-signup'),g=document.querySelector('#gallery-gate'),s=document.querySelector('#gallery-status'),k='choiceGalleryUnlocked';function open(){g.classList.add('unlocked');f.hidden=true}if(localStorage.getItem(k))open();f.onsubmit=async e=>{e.preventDefault();let b=f.querySelector('button');b.disabled=true;s.textContent='Sending…';try{let r=await fetch('https://formsubmit.co/ajax/srosekhan64@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}),d=await r.json();if(!r.ok||d.success!==true)throw 0;localStorage.setItem(k,'yes');open()}catch{ s.textContent='Could not submit. Please try again.';b.disabled=false}}})();</script></body></html>
