@@ -7,6 +7,33 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2315171c'/><rect x='5' y='5' width='22' height='22' fill='none' stroke='%23f6a800' stroke-width='4'/></svg>">
 <script defer src="script.js"></script><noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="style.css">
+<style>
+@media(max-width:380px){header.main .wrap{gap:8px;padding-inline:12px}header.main .head-cta{gap:6px}header.main .logo b{font-size:16px}}
+#portfolio{padding-block:clamp(32px,4vw,60px) 72px}
+#portfolio [hidden]{display:none!important}
+#access{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:clamp(20px,2.5vw,36px);display:grid;grid-template-columns: .82fr 1.6fr;align-items:center;gap:28px;box-shadow:var(--shadow);margin-bottom:26px}
+#access h2{font-size:clamp(24px,2.2vw,32px);line-height:1.15;letter-spacing:-.035em;margin-bottom:8px}
+#access p{font-size:15px;color:var(--mute);margin:0;line-height:1.5}
+#access .tag{margin-bottom:10px}
+#join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px 14px;align-items:end}
+#join label{font-size:14px;font-weight:650;min-width:0}
+#join input{display:block;font:400 16px var(--sans);width:100%;min-width:0;height:50px;border-radius:8px;border:1px solid #acb1b8;padding:0 12px;margin-top:6px;color:var(--ink)}
+#join input:focus{outline:2px solid var(--accent);outline-offset:2px}
+#join button{height:50px;justify-content:center;padding:0 18px;border:0;white-space:nowrap}
+#join button:disabled{cursor:wait;opacity:.7}
+#join #feedback{grid-column:1/-1;font-size:13px}
+#join #feedback.error{color:#a02714;font-weight:600}
+#preview{position:relative;overflow:hidden;border-radius:14px;scroll-margin-top:108px}
+#preview .gal{transition:filter .45s ease,opacity .45s ease}
+#preview[inert] .gal{filter:blur(12px);opacity:.75;pointer-events:none;user-select:none}
+#preview[inert] .rv{opacity:1;transform:none}
+#preview[inert]:after{content:'Gallery locked';position:absolute;top:clamp(48px,9vw,125px);left:50%;transform:translateX(-50%);background:#15171cf0;color:#fff;border-radius:40px;padding:10px 19px 10px 43px;font-size:14px;font-weight:600;white-space:nowrap}
+#preview[inert]:before{content:'';z-index:1;position:absolute;top:calc(clamp(48px,9vw,125px) + 12px);left:calc(50% - 61px);width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6a800' stroke-width='2'%3E%3Crect x='4' y='10' width='16' height='12' rx='2'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3'/%3E%3C/svg%3E")}
+#preview figure:focus-visible{outline:4px solid var(--accent);outline-offset:-4px}
+@media(max-width:980px){#access{grid-template-columns:1fr;gap:18px}}
+@media(max-width:640px){#join{grid-template-columns:1fr}#access{padding:18px}#portfolio{padding-inline:16px}#join button{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){#preview .gal{transition:none}}
+</style>
 <body id="top">
 
 <div class="top"><div class="wrap">
@@ -41,14 +68,28 @@
   <div class="wrap">
     <div class="tag"><i></i>Gallery</div>
     <h1>Work we're happy to sign.</h1>
-    <p class="lead">Driveways, patios, walls, slabs and pours — tap any photo to look closer.</p>
+    <p class="lead">Driveways, patios, walls, slabs and pours across Surrey, BC.</p>
     <div class="crumb"><a href="index.html">Home</a> / Gallery</div>
   </div>
 </div>
 
-<section class="gallery-access"><h2>Unlock the project gallery</h2><form id="gallery-signup"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><input type="hidden" name="_subject" value="Choice Concrete gallery access"><button class="btn amber">View gallery</button><p id="gallery-status" role="status">Your details go to Choice Concrete.</p></form></section><div id="gallery-gate"><div class="unlock-note">Enter your details above to view the project photos.</div>
-<section>
-  <div class="wrap pad">
+<section class="wrap" id="portfolio" aria-label="Project portfolio">
+  <div id="access">
+    <div><div class="tag"><i></i>Portfolio access</div>
+      <h2>Unlock the gallery</h2>
+      <p>Sign up to see all 12 project photos in full detail.</p></div>
+    <form id="join" method="post" action="https://formsubmit.co/ajax/srosekhan64@gmail.com">
+      <label>Name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" placeholder="Your name"></label>
+      <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+      <input type="hidden" name="_subject" value="Choice Concrete | Gallery signup">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_url" value="https://mshahrooz.github.io/testscript/gallery.html">
+      <button class="btn amber" type="submit" disabled>View gallery <span aria-hidden="true">→</span></button>
+      <p id="feedback" role="status">Your name and email will be shared with Choice Concrete via FormSubmit.</p>
+      <noscript>Please enable JavaScript to unlock the gallery.</noscript>
+    </form>
+  </div>
+  <div id="preview" inert tabindex="-1" role="region" aria-label="Project photos">
     <div class="gal">
       <figure class="rv" data-full="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b396ab7053c5.jpg" data-cap="Large slab pour"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b396ab7053c5.jpg" alt="Concrete crew finishing a large slab pour"><figcaption>Large slab pour</figcaption></figure>
       <figure class="rv" data-full="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2448c5fe0370.jpg" data-cap="Exposed aggregate driveway"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2448c5fe0370.jpg" alt="Exposed aggregate concrete driveway"><figcaption>Exposed aggregate driveway</figcaption></figure>
@@ -64,7 +105,7 @@
       <figure class="rv" data-full="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/37a1a92f4fb7.jpg" data-cap="Broom-finished slab"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/37a1a92f4fb7.jpg" alt="Broom-finished slab with control joints"><figcaption>Broom-finished slab</figcaption></figure>
     </div>
   </div>
-</section></div>
+</section>
 
 <div class="cta">
   <div class="wrap">
@@ -112,4 +153,57 @@
 
 <dialog aria-label="Photo viewer"><div class="box"><img alt=""><div class="bar"><span></span><button>Close</button></div></div></dialog>
 
-<script>(()=>{let f=document.querySelector('#gallery-signup'),g=document.querySelector('#gallery-gate'),s=document.querySelector('#gallery-status'),k='choiceGalleryUnlocked';function open(){g.classList.add('unlocked');f.hidden=true}if(localStorage.getItem(k))open();f.onsubmit=async e=>{e.preventDefault();let b=f.querySelector('button');b.disabled=true;s.textContent='Sending…';try{let r=await fetch('https://formsubmit.co/ajax/srosekhan64@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}),d=await r.json();if(!r.ok||d.success!==true)throw 0;localStorage.setItem(k,'yes');open()}catch{ s.textContent='Could not submit. Please try again.';b.disabled=false}}})();</script></body></html>
+<script>
+(() => {
+ const form = document.getElementById('join');
+ const preview = document.getElementById('preview');
+ const button = form.querySelector('button');
+ const feedback = document.getElementById('feedback');
+ const key = 'choiceGalleryUnlocked';
+ function unlock(scroll) {
+   document.getElementById('access').hidden = true;
+   preview.removeAttribute('inert');
+   preview.querySelectorAll('figure').forEach(photo => {
+     photo.tabIndex = 0;
+     photo.setAttribute('role','button');
+     photo.setAttribute('aria-label','Enlarge ' + photo.dataset.cap);
+     photo.addEventListener('keydown', event => {
+       if (event.key === 'Enter' || event.key === ' ') {
+         event.preventDefault();
+         photo.click();
+       }
+     });
+   });
+   if (scroll) {
+     preview.focus({preventScroll:true});
+     preview.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   }
+ }
+ try { if (localStorage.getItem(key) === 'yes') { unlock(false); return; } } catch {}
+ form.addEventListener('submit', async event => {
+   event.preventDefault();
+   if (button.disabled || !form.reportValidity()) return;
+   const payload = Object.fromEntries(new FormData(form));
+   payload.name = payload.name.trim();
+   button.disabled = true;
+   feedback.className = '';
+   feedback.textContent = 'Submitting your details…';
+   const request = new AbortController();
+   const timeout = setTimeout(() => request.abort(),45000);
+   try {
+     const response = await fetch(form.action,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),signal:request.signal});
+     const result = await response.json();
+     if (!response.ok || ![true,'true'].includes(result.success)) throw new Error('Not accepted');
+   } catch {
+     feedback.className = 'error';
+     feedback.textContent = 'We couldn’t confirm your signup. Please retry or call 604-518-1774.';
+     button.disabled = false;
+     return;
+   } finally { clearTimeout(timeout); }
+   try { localStorage.setItem(key,'yes'); } catch {}
+   form.reset();
+   unlock(true);
+ });
+ button.disabled = false;
+})();
+</script></body></html>
