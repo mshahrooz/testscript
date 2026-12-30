@@ -89,6 +89,9 @@
       <noscript>Please enable JavaScript to unlock the gallery.</noscript>
     </form>
   </div>
+  <div id="delivery" role="status" hidden style="padding:14px 18px;margin-bottom:16px;background:#fff6de;border-radius:10px">
+    <span></span> <button type="button" style="background:transparent;color:inherit;text-decoration:underline;font-weight:700">Retry sending</button>
+  </div>
   <div id="preview" inert tabindex="-1" role="region" aria-label="Project photos">
     <div class="gal">
       <figure class="rv" data-full="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b396ab7053c5.jpg" data-cap="Large slab pour"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b396ab7053c5.jpg" alt="Concrete crew finishing a large slab pour"><figcaption>Large slab pour</figcaption></figure>
@@ -158,7 +161,7 @@
  const form = document.getElementById('join');
  const preview = document.getElementById('preview');
  const button = form.querySelector('button');
- const feedback = document.getElementById('feedback');
+ const notice = document.getElementById('delivery');
  const key = 'choiceGalleryUnlocked';
  function unlock(scroll) {
    document.getElementById('access').hidden = true;
@@ -180,29 +183,39 @@
    }
  }
  try { if (localStorage.getItem(key) === 'yes') { unlock(false); return; } } catch {}
- form.addEventListener('submit', async event => {
+ form.addEventListener('submit', event => {
    event.preventDefault();
    if (button.disabled || !form.reportValidity()) return;
-   const payload = Object.fromEntries(new FormData(form));
-   payload.name = payload.name.trim();
+   const details = new FormData(form);
+   details.set('name', details.get('name').trim());
    button.disabled = true;
-   feedback.className = '';
-   feedback.textContent = 'Submitting your details…';
-   const request = new AbortController();
-   const timeout = setTimeout(() => request.abort(),45000);
-   try {
-     const response = await fetch(form.action,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),signal:request.signal});
-     const result = await response.json();
-     if (!response.ok || ![true,'true'].includes(result.success)) throw new Error('Not accepted');
-   } catch {
-     feedback.className = 'error';
-     feedback.textContent = 'We couldn’t confirm your signup. Please retry or call 604-518-1774.';
-     button.disabled = false;
-     return;
-   } finally { clearTimeout(timeout); }
-   try { localStorage.setItem(key,'yes'); } catch {}
+   const retry = notice.querySelector('button');
+   const message = notice.querySelector('span');
+   async function send() {
+     retry.disabled = true;
+     message.textContent = 'Sending your details…';
+     let timer;
+     try {
+       const delivery = fetch(form.action, {
+         method: 'POST', body: details, headers: {Accept:'application/json'}, keepalive:true
+       }).then(async response => {
+         const result = await response.json();
+         if (!response.ok || ![true,'true'].includes(result.success)) throw new Error();
+       });
+       await Promise.race([delivery, new Promise((_,reject) => {timer=setTimeout(reject,15000)})]);
+       notice.hidden = true;
+       retry.onclick = null;
+     } catch {
+       message.textContent = 'Your gallery is open. We couldn’t confirm receipt of your details.';
+       retry.disabled = false;
+       notice.hidden = false;
+     } finally { clearTimeout(timer); }
+   }
+   retry.onclick = send;
+   send();
    form.reset();
    unlock(true);
+   try { localStorage.setItem(key,'yes'); } catch {}
  });
  button.disabled = false;
 })();
